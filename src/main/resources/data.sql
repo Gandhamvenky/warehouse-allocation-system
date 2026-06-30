@@ -1,3 +1,10 @@
+-- Delete existing test data to ensure idempotent behavior
+DELETE FROM stock_transfers WHERE 1=1;
+DELETE FROM allocations WHERE 1=1;
+DELETE FROM warehouse_inventory WHERE 1=1;
+DELETE FROM products WHERE 1=1;
+DELETE FROM warehouses WHERE 1=1;
+
 INSERT INTO warehouses (id, name, location, capacity, status, created_at)
 VALUES
     (1, 'North Distribution Center', 'Delhi', 1000, 'ACTIVE', NOW()),
