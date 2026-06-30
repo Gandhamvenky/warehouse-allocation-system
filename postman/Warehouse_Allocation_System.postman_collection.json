@@ -1,0 +1,176 @@
+{
+  "info": {
+    "name": "Warehouse Allocation System",
+    "description": "Postman collection for Warehouse Allocation System Spring Boot APIs.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "List Warehouses",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/warehouses"
+      }
+    },
+    {
+      "name": "Create Warehouse",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"East Distribution Center\",\n  \"location\": \"Kolkata\",\n  \"capacity\": 700\n}"
+        },
+        "url": "{{baseUrl}}/api/warehouses"
+      }
+    },
+    {
+      "name": "Update Warehouse",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"North Distribution Center\",\n  \"location\": \"Delhi NCR\",\n  \"capacity\": 1200\n}"
+        },
+        "url": "{{baseUrl}}/api/warehouses/1"
+      }
+    },
+    {
+      "name": "Activate Warehouse",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/warehouses/1/activate"
+      }
+    },
+    {
+      "name": "Deactivate Warehouse",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/warehouses/1/deactivate"
+      }
+    },
+    {
+      "name": "Soft Delete Warehouse",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/warehouses/3"
+      }
+    },
+    {
+      "name": "List Products",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/products"
+      }
+    },
+    {
+      "name": "Create Product",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Mouse\",\n  \"sku\": \"MOU-400\",\n  \"totalStock\": 300\n}"
+        },
+        "url": "{{baseUrl}}/api/products"
+      }
+    },
+    {
+      "name": "Upsert Inventory",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"warehouseId\": 1,\n  \"productId\": 1,\n  \"availableQuantity\": 150\n}"
+        },
+        "url": "{{baseUrl}}/api/inventory"
+      }
+    },
+    {
+      "name": "Allocate Specific Warehouse",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productId\": 1,\n  \"quantity\": 20,\n  \"warehouseId\": 1\n}"
+        },
+        "url": "{{baseUrl}}/api/allocations"
+      }
+    },
+    {
+      "name": "Allocate Automatically",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productId\": 1,\n  \"quantity\": 20\n}"
+        },
+        "url": "{{baseUrl}}/api/allocations"
+      }
+    },
+    {
+      "name": "Search Allocation History",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/allocations?productId=1&warehouseId=1&page=0&size=10&sort=allocatedAt,desc"
+      }
+    },
+    {
+      "name": "Transfer Stock",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sourceWarehouseId\": 1,\n  \"targetWarehouseId\": 2,\n  \"productId\": 1,\n  \"quantity\": 25\n}"
+        },
+        "url": "{{baseUrl}}/api/transfers"
+      }
+    }
+  ]
+}

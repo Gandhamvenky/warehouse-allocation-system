@@ -1,0 +1,129 @@
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.backup
+release.properties
+dependency-reduced-pom.xml
+.flattened-pom.xml
+
+# IDE - Spring Tools for Eclipse
+.classpath
+.project
+.settings/
+*.launch
+bin/
+.vscode/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# IDE - IntelliJ
+*.iml
+*.ipr
+*.iws
+.idea/
+out/
+*.class
+
+# IDE - VS Code
+.vscode/
+
+# IDE - NetBeans
+nbproject/private/
+build/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# Build outputs
+*.o
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.zip
+*.tar.gz
+*.rar
+
+# Operating System
+.DS_Store
+Thumbs.db
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# Log files
+*.log
+logs/
+*.log.*
+log.txt
+
+# Spring Boot
+application-*.properties
+application-*.yml
+application.properties.backup
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+database.sql
+
+# Node (if using Node build tools)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Java
+.java-version
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+.temp/
+temp/
+
+# Work directory
+work/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Docker
+docker-compose.override.yml
+
+# Gradle (if applicable)
+.gradle/
+build/
+gradle-app.setting
+
+# JaCoCo coverage
+jacoco.exec
+coverage/
+.jacoco/
+
+# Test outputs
+test-results/
+failsafe-reports/
+
+# IDE configs (Editor-specific)
+.editorconfig
+.prettierrc
+
+# Miscellaneous
+.cache/
+.metastore_db/
